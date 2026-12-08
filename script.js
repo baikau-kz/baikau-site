@@ -528,6 +528,11 @@ const SITE_API_URL = 'https://script.google.com/macros/s/AKfycbyZI1_83BDqEzABMAS
   // rather than pulled from a feed. Once WORKS_FEED_URL is set, real
   // dispatcher-submitted entries take over and this list can be deleted.
   const STARTER_ITEMS = [
+    { title: 'Ремонт уличных фонарей', description: 'Отремонтировали и проверили фонари во дворе.', beforeUrl: 'images/works/lantern-before.webp', afterUrl: 'images/works/lantern-after.webp', beforeLabel: 'В работе', afterLabel: 'Результат' },
+    { title: 'Освещение у входа', description: 'Светильник-шар снова горит.', beforeUrl: 'images/works/globe-before.webp', afterUrl: 'images/works/globe-after.webp' },
+    { title: 'Ремонт ручки входной двери', description: 'Закрепили сломанную ручку.', beforeUrl: 'images/works/handle-before.webp', afterUrl: 'images/works/handle-after.webp' },
+    { type: 'video', title: 'Прочистка ливневой канализации', description: 'Прочистили сток — вода во дворе ушла.', videoUrl: 'videos/livnevka.mp4', posterUrl: 'videos/livnevka-poster.webp' },
+    { type: 'video', title: 'Замена фильтра', description: 'Заменили фильтр на водопроводе.', videoUrl: 'videos/filtr.mp4', posterUrl: 'videos/filtr-poster.webp' },
     { type: 'video', title: 'Видео «До и после»', description: 'Несколько объектов подряд: инженерные сети, освещение, входная группа.', videoUrl: 'videos/do-i-posle.mp4', posterUrl: 'videos/do-i-posle-poster.webp' },
     { title: 'Ремонт уличного освещения', description: 'Восстановили плафоны на опоре — все три работают.', beforeUrl: 'images/works/lamp-before.webp', afterUrl: 'images/works/lamp-after.webp' },
     { title: 'Ремонт дверного доводчика', description: 'Заменили изношенный доводчик входной группы на новый.', beforeUrl: 'images/works/door-after.webp', afterUrl: 'images/works/door-before.webp' },
@@ -553,11 +558,14 @@ const SITE_API_URL = 'https://script.google.com/macros/s/AKfycbyZI1_83BDqEzABMAS
       const title = escapeHtml(tr(item.title || ''));
       const description = escapeHtml(tr(item.description || '').replace(' · Мастер: ', ' · ' + tr('Мастер:') + ' '));
 
+      const beforeLabel = tr(item.beforeLabel || 'До');
+      const afterLabel = tr(item.afterLabel || 'После');
+
       const media = item.type === 'video'
         ? `<div class="work-video-thumb"><video controls preload="none" poster="${item.posterUrl}"><source src="${item.videoUrl}" type="video/mp4"></video></div>`
         : `<div class="work-photos">
-            <div class="work-photo" data-label="${tr('До')}"><img src="${escapeHtml(item.beforeUrl)}" alt="${tr('До')} — ${title}" loading="lazy"></div>
-            <div class="work-photo" data-label="${tr('После')}"><img src="${escapeHtml(item.afterUrl)}" alt="${tr('После')} — ${title}" loading="lazy"></div>
+            <div class="work-photo" data-label="${beforeLabel}"><img src="${escapeHtml(item.beforeUrl)}" alt="${beforeLabel} — ${title}" loading="lazy"></div>
+            <div class="work-photo" data-label="${afterLabel}"><img src="${escapeHtml(item.afterUrl)}" alt="${afterLabel} — ${title}" loading="lazy"></div>
           </div>`;
 
       return `
